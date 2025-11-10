@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced K8s CI/CD Project Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f7f7f9; }
+        .status-card { @apply bg-white border border-gray-200 p-4 rounded-lg shadow-sm hover:shadow-md transition duration-300; }
+        .phase-step { @apply text-gray-700 p-4 border-l-4 border-indigo-400 bg-indigo-50 rounded-lg; }
+        .green-check { color: #10B981; margin-left: 0.5rem; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation Bar (Mimicking GitHub Pages style) -->
+    <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">DevOps Project Report</h1>
+            <nav class="hidden md:block">
+                <a href="#overview" class="text-gray-600 hover:text-indigo-600 mx-3 text-sm font-medium transition-colors">Overview</a>
+                <a href="#architecture" class="text-gray-600 hover:text-indigo-600 mx-3 text-sm font-medium transition-colors">Architecture</a>
+                <a href="#pipeline" class="text-gray-600 hover:text-indigo-600 mx-3 text-sm font-medium transition-colors">Pipeline</a>
+                <a href="#lessons" class="text-gray-600 hover:text-indigo-600 mx-3 text-sm font-medium transition-colors">Lessons Learned</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Section: Advanced CI/CD Project Dashboard (Overview) -->
+        <section id="overview" class="pt-4">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Advanced CI/CD Project Dashboard</h2>
+            <p class="text-lg text-gray-600 mb-8 max-w-4xl">This report summarizes the implementation of a continuous integration (CI) and continuous deployment (CD) pipeline using Docker, Kubernetes, and GitHub Actions, validated through a local simulation.</p>
+
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Final System Status (Pipeline Components)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+                <!-- Status Card 1: Containerization -->
+                <div class="status-card">
+                    <p class="text-sm text-gray-500 mb-1">Docker & App</p>
+                    <p class="text-xl font-semibold text-gray-900">Python Application</p>
+                    <div class="mt-4 text-green-600 font-medium flex items-center">
+                        <span class="text-2xl mr-2">✔️</span>
+                        Deployed Image
+                    </div>
+                </div>
+
+                <!-- Status Card 2: Orchestration -->
+                <div class="status-card">
+                    <p class="text-sm text-gray-500 mb-1">K8s Environment</p>
+                    <p class="text-xl font-semibold text-gray-900">Staging Namespace</p>
+                    <div class="mt-4 text-green-600 font-medium flex items-center">
+                        <span class="text-2xl mr-2">✔️</span>
+                        Orchestration Validated
+                    </div>
+                </div>
+
+                <!-- Status Card 3: Automation -->
+                <div class="status-card">
+                    <p class="text-sm text-gray-500 mb-1">CI/CD Engine</p>
+                    <p class="text-xl font-semibold text-gray-900">GitHub Actions</p>
+                    <div class="mt-4 text-green-600 font-medium flex items-center">
+                        <span class="text-2xl mr-2">✔️</span>
+                        Automation Operational
+                    </div>
+                </div>
+
+                <!-- Status Card 4: Registry -->
+                <div class="status-card">
+                    <p class="text-sm text-gray-500 mb-1">Image Storage</p>
+                    <p class="text-xl font-semibold text-gray-900">GH Container Registry</p>
+                    <div class="mt-4 text-green-600 font-medium flex items-center">
+                        <span class="text-2xl mr-2">✔️</span>
+                        Secure Image Pushed
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section: Architecture & Pipeline Phases -->
+        <section id="architecture" class="pt-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Project Journey Phases</h3>
+            <p class="text-gray-600 mb-8 max-w-4xl">The project was built in three clear phases, moving from local feasibility to a complete, debugged, and automated production template.</p>
+            
+            <div class="space-y-6">
+                
+                <!-- Phase 1 -->
+                <div class="phase-step">
+                    <h4 class="text-lg font-semibold text-indigo-700 mb-1">1. Phase 1: Local Proof of Concept (PoC)</h4>
+                    <p class="text-sm mb-2">Goal: Prove containerization and scaling work locally on Minikube.</p>
+                    <ul class="list-disc list-inside text-xs">
+                        <li>**Action:** Created `Dockerfile` and ran `docker build` after setting the Minikube environment (`eval $(minikube docker-env)`).</li>
+                        <li>**Result:** Successfully deployed, verified, and scaled the application from 2 to 4 Pods.</li>
+                    </ul>
+                </div>
+                
+                <!-- Phase 2 -->
+                <div class="phase-step">
+                    <h4 class="text-lg font-semibold text-indigo-700 mb-1">2. Phase 2: CI/CD Pipeline Logic Development</h4>
+                    <p class="text-sm mb-2">Goal: Automate the Build → Push → Deploy process using GitHub Actions.</p>
+                    <ul class="list-disc list-inside text-xs">
+                        <li>**Action:** Centralized code (GitHub), set up GHCR login, defined `build.yml` with dynamic tagging.</li>
+                        <li>**Result:** The pipeline successfully builds the image, pushes it, and attempts the deployment command, validating the entire automation logic.</li>
+                    </ul>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="phase-step">
+                    <h4 class="text-lg font-semibold text-indigo-700 mb-1">3. Phase 3: Production Path Ahead</h4>
+                    <p class="text-sm mb-2">Goal: Prepare the existing pipeline for deployment to a real cloud cluster (EKS/GKE).</p>
+                    <ul class="list-disc list-inside text-xs">
+                        <li>**Action:** Updated GitHub Secrets with portable Kubeconfig data and configured the CD job to use dynamic image tags.</li>
+                        <li>**Result:** The pipeline is a complete template, needing only the public cloud credentials to achieve successful end-to-end deployment.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section: Pipeline Workflow -->
+        <section id="pipeline" class="pt-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Continuous Workflow & Automation</h3>
+            <p class="text-gray-600 mb-8 max-w-4xl">The final pipeline establishes an automated, secure path from code commit to environment update, ensuring reliability and speed.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                
+                <div class="p-6 bg-white border border-green-300 rounded-lg shadow-lg">
+                    <p class="text-3xl mb-3">💻</p>
+                    <h4 class="text-xl font-semibold text-gray-800">1. Build (CI)</h4>
+                    <p class="text-sm text-gray-600 mt-2">GitHub Actions checks out code, runs `docker build`, and tags the image with the unique commit SHA.</p>
+                </div>
+
+                <div class="p-6 bg-white border border-green-300 rounded-lg shadow-lg">
+                    <p class="text-3xl mb-3">➡️</p>
+                    <h4 class="text-xl font-semibold text-gray-800">2. Push (Registry)</h4>
+                    <p class="text-sm text-gray-600 mt-2">Secure login to GHCR using `GITHUB_TOKEN`, and image is pushed, completing integration.</p>
+                </div>
+
+                <div class="p-6 bg-white border border-green-300 rounded-lg shadow-lg">
+                    <p class="text-3xl mb-3">🚀</p>
+                    <h4 class="text-xl font-semibold text-gray-800">3. Deploy (CD)</h4>
+                    <p class="text-sm text-gray-600 mt-2">The pipeline uses the secure Kubeconfig secret to run `kubectl apply` against the target environment (Staging).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Key Errors & Lessons Learned -->
+        <section id="lessons" class="pt-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Top 4 Lessons Learned & Debugging Successes</h3>
+            <p class="text-gray-600 mb-8 max-w-4xl">Debugging complex CI/CD environments provides the most value. These are the critical issues successfully identified and fixed.</p>
+            
+            <div class="space-y-4">
+                
+                <div class="p-4 bg-red-50 border border-red-300 rounded-lg">
+                    <h4 class="font-semibold text-red-700">1. K8s Image Visibility Fix (PoC)</h4>
+                    <p class="text-sm text-gray-800 mt-1">**Issue:** Containers failed with `ErrImageNeverPull`.</p>
+                    <p class="text-xs text-gray-600">**Resolution:** Realized Minikube uses an internal Docker environment. Fixed by running `eval $(minikube docker-env)` before the local image build.</p>
+                </div>
+
+                <div class="p-4 bg-red-50 border border-red-300 rounded-lg">
+                    <h4 class="font-semibold text-red-700">2. CI/CD Security Fix (PAT & Token Scopes)</h4>
+                    <p class="text-sm text-gray-800 mt-1">**Issue:** Workflow failed due to missing security permissions to modify YAML files or push images to the registry.</p>
+                    <p class="text-xs text-gray-600">**Resolution:** Corrected the PAT scope (`workflow`) and updated GitHub repository settings to grant the `GITHUB_TOKEN` **Read and write permissions**.</p>
+                </div>
+
+                <div class="p-4 bg-red-50 border border-red-300 rounded-lg">
+                    <h4 class="font-semibold text-red-700">3. Infrastructure Dependency Fix</h4>
+                    <p class="text-sm text-gray-800 mt-1">**Issue:** CI failed with `Unable to resolve action...` errors for external Docker actions.</p>
+                    <p class="text-xs text-gray-600">**Resolution:** Replaced unreliable external actions with **robust, inline shell commands** (`docker build`, `docker push`), creating a more reliable pipeline structure.</p>
+                </div>
+                
+                <div class="p-4 bg-red-50 border border-red-300 rounded-lg">
+                    <h4 class="font-semibold text-red-700">4. Kubeconfig Portability Fix</h4>
+                    <p class="text-sm text-gray-800 mt-1">**Issue:** CD failed when attempting to deploy because the secret contained non-portable, local file paths for certificates.</p>
+                    <p class="text-xs text-gray-600">**Resolution:** Used `kubectl config view --flatten --minify` to generate a **portable Kubeconfig with embedded Base64 certificate data**, solving the external connectivity challenge.</p>
+                </div>
+
+            </div>
+        </section>
+    </div>
+</body>
+</html>
